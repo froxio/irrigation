@@ -1,0 +1,47 @@
+# Partition table
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# Flash size — standard ESP32 dev boards are 4MB
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# BLE for Matter commissioning (NimBLE is lighter than Bluedroid)
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_NIMBLE_MEM_ALLOC_MODE_INTERNAL=y
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
+
+# IPv6 required for Matter (mDNS + CHIP over IP)
+CONFIG_LWIP_IPV6=y
+CONFIG_LWIP_IPV6_AUTOCONFIG=y
+CONFIG_LWIP_IPV6_RDNSS_MAX_DNS_SERVERS=1
+CONFIG_LWIP_TCPIP_TASK_STACK_SIZE=4096
+
+# mDNS for Matter discovery
+CONFIG_MDNS_MAX_SERVICES=10
+
+# Stack sizes — Matter is stack-hungry
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_CHIP_TASK_STACK_SIZE=8192
+
+# TLS buffer — Matter commissioning needs this headroom
+CONFIG_MBEDTLS_SSL_MAX_CONTENT_LEN=16384
+CONFIG_MBEDTLS_DYNAMIC_BUFFER=y
+CONFIG_MBEDTLS_DYNAMIC_FREE_PEER_CERT=y
+CONFIG_MBEDTLS_DYNAMIC_FREE_CONFIG_DATA=y
+
+# HKDF is required by Matter's crypto layer (CHIP uses mbedtls_hkdf)
+CONFIG_MBEDTLS_HKDF_C=y
+
+# FreeRTOS tick rate
+CONFIG_FREERTOS_HZ=1000
+
+# Optimize for size — ESP32 is tight with Matter loaded
+CONFIG_COMPILER_OPTIMIZATION_SIZE=y
+CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_SILENT=y
+
+# Matter pairing auto-starts on boot (shows QR code on serial)
+CONFIG_CHIP_ENABLE_PAIRING_AUTOSTART=y
+
+
+# Dynamic endpoint count — default is 16, sufficient for our single valve endpoint
